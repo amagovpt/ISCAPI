@@ -1,4 +1,5 @@
 import javax.jws.WebService;
+import javax.xml.ws.WebServiceException;
 
 @WebService(endpointInterface = "MessageRequestWebService",
 targetNamespace = "http://ama.gov.pt")
@@ -23,6 +24,8 @@ public class MessageRequestWebServiceImpl implements MessageRequestWebService {
 			soapClient.sendMessage(message, SOAPAction);
 		} catch (Exception e) {
 			e.printStackTrace();
+			// responder HTTP 200 aqui daria a mensagem como entregue, sem retentativas
+			throw new WebServiceException("Falha no envio da mensagem");
 		}
 		return "ok";
 	}
